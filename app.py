@@ -1,5 +1,6 @@
 
 import traceback
+import hashlib
 import platform
 import joblib
 import numpy as np
@@ -26,6 +27,17 @@ def load_model():
 if not MODEL_PATH.exists():
     st.error("CarPriceModel.pkl file is missing.")
     st.stop()
+
+if MODEL_PATH.exists():
+    file_data = MODEL_PATH.read_bytes()
+    actual_hash = hashlib.sha256(file_data).hexdigest()
+
+    st.write("Uploaded file size:", len(file_data))
+    st.write("Uploaded SHA256:")
+    st.code(actual_hash)
+
+    st.write("Expected SHA256:")
+    st.code("8c09f53eca7ae39632578ef760507ad88f24176d6ed808a80c638cf2bd751bdf")
 
 try:
     artifacts = load_model()
