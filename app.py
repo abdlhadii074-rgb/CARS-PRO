@@ -7,7 +7,7 @@ st.set_page_config(page_title="Used Car Price Prediction", page_icon="🚗")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("KNNmodel.pkl")
+    return joblib.load("CarPriceModel.pkl")
 
 artifacts = load_model()
 model = artifacts["model"]
