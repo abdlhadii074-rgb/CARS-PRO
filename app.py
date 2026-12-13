@@ -1,5 +1,5 @@
 
-import os
+import traceback
 import platform
 import joblib
 import numpy as np
@@ -31,7 +31,11 @@ try:
     artifacts = load_model()
 except Exception as error:
     st.error("Model could not be loaded.")
-    st.code(str(error))
+    st.code(
+        f"Error Type: {type(error).__name__}\n"
+        f"Error Details: {error!r}\n\n"
+        f"{traceback.format_exc()}"
+    )
     st.stop()
 
 # Check environment compatibility
