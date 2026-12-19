@@ -8,7 +8,7 @@ import streamlit as st
 
 
 # =========================================================
-# 1. PAGE CONFIG
+# 1. PAGE CONFIGURATION
 # =========================================================
 st.set_page_config(
     page_title="APEX Automotive | Pakistan",
@@ -22,7 +22,7 @@ MODEL_PATH = BASE_DIR / "model.pkl"
 
 
 # =========================================================
-# 2. LOAD EXISTING MODEL
+# 2. LOAD THE EXISTING TRAINED MODEL
 # =========================================================
 @st.cache_resource
 def load_artifact():
@@ -65,18 +65,13 @@ elif page_param == "home":
     st.session_state.current_page = "home"
 
 
-def open_home():
-    st.session_state.current_page = "home"
-    st.query_params.clear()
-
-
-def open_predictor():
-    st.session_state.current_page = "predictor"
-    st.query_params.clear()
+def go_to_page(page):
+    st.session_state.current_page = page
+    st.query_params["page"] = page
 
 
 # =========================================================
-# 4. GLOBAL CSS
+# 4. PREMIUM BLACK / RED CSS
 # =========================================================
 st.markdown("""
 <style>
@@ -87,19 +82,18 @@ st.markdown("""
     --red-light: #ff5965;
     --black: #08090c;
     --panel: #121319;
-    --muted: #a9abb6;
 }
 
 .stApp {
     background:
-        radial-gradient(ellipse at 80% 0%, #241015 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 0%, #281015 0%, transparent 38%),
         #08090c;
     color: #f5f5f7;
     font-family: 'Inter', sans-serif;
 }
 
 .block-container {
-    max-width: 1250px;
+    max-width: 1300px;
     padding-top: 1rem;
     padding-bottom: 3rem;
 }
@@ -135,31 +129,29 @@ h1, h2, h3 {
 }
 
 .hero-banner {
+    min-height: 650px;
     width: 100%;
-    min-height: 620px;
     display: flex;
     align-items: center;
+    position: relative;
     overflow: hidden;
     border: 1px solid #34343b;
     border-radius: 18px;
-    position: relative;
-
     background-color: #090a0d;
     background-image:
         linear-gradient(
             90deg,
-            rgba(5, 6, 9, 0.97) 0%,
-            rgba(5, 6, 9, 0.88) 36%,
-            rgba(5, 6, 9, 0.46) 70%,
-            rgba(5, 6, 9, 0.12) 100%
+            rgba(5,6,9,.97) 0%,
+            rgba(5,6,9,.88) 34%,
+            rgba(5,6,9,.48) 66%,
+            rgba(5,6,9,.10) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(5, 6, 9, 0.75),
-            transparent 55%
+            rgba(5,6,9,.72),
+            transparent 65%
         ),
         url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
-
     background-size: cover;
     background-position: center 55%;
 }
@@ -168,18 +160,18 @@ h1, h2, h3 {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 790px;
+    max-width: 820px;
     padding: 55px 48px;
 }
 
 .hero-heading {
     font-family: 'Orbitron', sans-serif;
-    color: #ffffff;
-    font-size: clamp(38px, 5.3vw, 70px);
+    color: #fff;
+    font-size: clamp(38px, 5.4vw, 72px);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -2px;
-    margin: 20px 0;
+    margin: 22px 0;
 }
 
 .hero-heading span {
@@ -191,21 +183,20 @@ h1, h2, h3 {
     font-size: 15px;
     line-height: 1.9;
     max-width: 570px;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
 .hero-cta {
     display: inline-block;
-    padding: 16px 24px;
+    padding: 17px 25px;
     background: #ed2939;
     border: 1px solid #ed2939;
     border-radius: 7px;
-    color: #ffffff !important;
+    color: #fff !important;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none !important;
-    transition: 0.2s ease;
 }
 
 .hero-cta:hover {
@@ -218,7 +209,7 @@ h1, h2, h3 {
     font-size: 10px;
     letter-spacing: 1.8px;
     line-height: 2.2;
-    margin-top: 24px;
+    margin-top: 25px;
 }
 
 .feature-card {
@@ -327,7 +318,7 @@ hr {
     }
 
     .hero-content {
-        padding: 32px 22px;
+        padding: 30px 22px;
     }
 
     .hero-heading {
@@ -361,26 +352,24 @@ with nav_left:
 
 with nav_right:
     if st.session_state.current_page == "home":
-        if st.button("OPEN PREDICTOR  →", use_container_width=True):
-            open_predictor()
+        if st.button("OPEN PREDICTOR →", use_container_width=True):
+            go_to_page("predictor")
             st.rerun()
     else:
         if st.button("← BACK TO HOME", use_container_width=True):
-            open_home()
+            go_to_page("home")
             st.rerun()
 
 
 # =========================================================
 # 6. HOMEPAGE
+# IMPORTANT: st.html avoids indented HTML being shown as code.
 # =========================================================
 if st.session_state.current_page == "home":
 
-    # IMPORTANT: HTML is rendered through st.markdown.
-    # Do not remove unsafe_allow_html=True.
-    st.markdown("""
+    st.html("""
     <div class="hero-banner">
         <div class="hero-content">
-
             <div class="eyebrow">
                 PAKISTAN AUTOMOTIVE INTELLIGENCE
             </div>
@@ -405,21 +394,19 @@ if st.session_state.current_page == "home":
                 <br>
                 PRICE ESTIMATES IN PKR
             </div>
-
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.write("")
     st.write("")
-
     st.markdown("## ENGINEERED FOR SMARTER DECISIONS")
-    st.caption("Three simple steps to explore an estimated used-car value.")
+    st.caption("Three simple steps to explore your car's estimated value.")
 
     f1, f2, f3 = st.columns(3, gap="medium")
 
     with f1:
-        st.markdown("""
+        st.html("""
         <div class="feature-card">
             <div class="feature-number">01 / SELECT</div>
             <div class="feature-title">CHOOSE YOUR CAR</div>
@@ -428,10 +415,10 @@ if st.session_state.current_page == "home":
                 manufacturing year of your vehicle.
             </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
     with f2:
-        st.markdown("""
+        st.html("""
         <div class="feature-card">
             <div class="feature-number">02 / CONFIGURE</div>
             <div class="feature-title">ADD THE DETAILS</div>
@@ -440,10 +427,10 @@ if st.session_state.current_page == "home":
                 transmission and registered city.
             </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
     with f3:
-        st.markdown("""
+        st.html("""
         <div class="feature-card">
             <div class="feature-number">03 / DISCOVER</div>
             <div class="feature-title">GET YOUR ESTIMATE</div>
@@ -452,13 +439,12 @@ if st.session_state.current_page == "home":
                 in Pakistani rupees.
             </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
     st.markdown("---")
     st.markdown("## THE MODEL")
 
     m1, m2, m3 = st.columns(3)
-
     m1.metric("R² SCORE", f"{metrics['r2'] * 100:.2f}%")
     m2.metric("MEAN ABSOLUTE ERROR", f"PKR {metrics['mae']:,.0f}")
     m3.metric("CURRENCY", "PKR")
@@ -468,23 +454,22 @@ if st.session_state.current_page == "home":
         "It does not guarantee the same accuracy for every vehicle."
     )
 
-    if st.button("START YOUR VALUATION  →", use_container_width=True):
-        open_predictor()
+    if st.button("START YOUR VALUATION →", use_container_width=True):
+        go_to_page("predictor")
         st.rerun()
 
-    st.markdown("""
+    st.html("""
     <div class="footer">
         APEX AUTOMOTIVE · PAKISTAN EDITION<br>
         MACHINE-LEARNING ESTIMATES, NOT GUARANTEED SELLING PRICES.
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 # =========================================================
 # 7. PREDICTOR PAGE
 # =========================================================
 else:
-
     st.markdown(
         '<div class="eyebrow">APEX AUTOMOTIVE / PRICE LAB</div>',
         unsafe_allow_html=True
@@ -499,7 +484,6 @@ else:
         make = st.selectbox("Car manufacturer", makes)
 
         models = make_model_map.get(make, [])
-
         if not models:
             st.error("No models are available for this manufacturer.")
             st.stop()
@@ -508,7 +492,6 @@ else:
 
         version_key = f"{make}|||{car_model}"
         versions = model_version_map.get(version_key, [])
-
         if not versions:
             versions = ["Unknown"]
 
@@ -537,7 +520,7 @@ else:
             "Mileage (km)",
             min_value=0,
             max_value=max(1000000, int(mileage_max)),
-            value=50000,
+            value=min(50000, max(1000000, int(mileage_max))),
             step=1000
         )
 
@@ -576,31 +559,39 @@ else:
             result_col, detail_col = st.columns([1.15, 1], gap="large")
 
             with result_col:
-                # A representative image, not a verified photo of the exact car.
-                st.image(
-                    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
-                    caption="Representative vehicle image",
-                    use_container_width=True
+                # Search-based reference image for the selected car.
+                # The external image provider may return a different trim/model.
+                image_query = quote(
+                    f"{year} {make} {car_model} car exterior"
+                )
+                image_url = (
+                    "https://tse1.mm.bing.net/th"
+                    f"?q={image_query}&w=1000&h=600&c=7&rs=1&p=0"
                 )
 
-                st.markdown(
-                    f"""
-                    <div class="result-card">
-                        <div class="eyebrow">PREDICTED MARKET VALUE</div>
-                        <div class="price">PKR {predicted_price:,.0f}</div>
-                        <p style="color:#c5c5ce;line-height:1.8;">
-                            Estimated using the selected vehicle details.
-                        </p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
+                try:
+                    st.image(
+                        image_url,
+                        caption=f"{year} {make} {car_model} — reference image",
+                        use_container_width=True
+                    )
+                except Exception:
+                    st.caption(
+                        f"Selected vehicle: {year} {make} {car_model}"
+                    )
+
+                st.html(f"""
+                <div class="result-card">
+                    <div class="eyebrow">PREDICTED MARKET VALUE</div>
+                    <div class="price">PKR {predicted_price:,.0f}</div>
+                    <p style="color:#c5c5ce;line-height:1.8;">
+                        Estimated using the selected vehicle details.
+                    </p>
+                </div>
+                """)
 
             with detail_col:
-                st.markdown(
-                    '<div class="section-card">',
-                    unsafe_allow_html=True
-                )
+                st.html('<div class="section-card">')
                 st.markdown("### Vehicle summary")
                 st.write(f"**Manufacturer:** {make}")
                 st.write(f"**Model:** {car_model}")
@@ -611,7 +602,6 @@ else:
                 st.write(f"**Assembly:** {assembly}")
                 st.write(f"**Transmission:** {transmission}")
                 st.write(f"**City:** {city}")
-                st.markdown("</div>", unsafe_allow_html=True)
 
             st.info(
                 "This is a model estimate, not a guaranteed selling price. "
@@ -627,14 +617,13 @@ else:
     st.markdown("## MODEL PERFORMANCE")
 
     m1, m2, m3 = st.columns(3)
-
     m1.metric("R² SCORE", f"{metrics['r2'] * 100:.2f}%")
     m2.metric("MEAN ABSOLUTE ERROR", f"PKR {metrics['mae']:,.0f}")
     m3.metric("RMSE", f"PKR {metrics['rmse']:,.0f}")
 
-    st.markdown("""
+    st.html("""
     <div class="footer">
         APEX AUTOMOTIVE · PRICE LAB · PAKISTAN<br>
         Built with Python, Pandas, Streamlit and Scikit-learn.
     </div>
-    """, unsafe_allow_html=True)
+    """)
