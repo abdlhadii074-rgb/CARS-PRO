@@ -8,13 +8,13 @@ import streamlit as st
 
 
 # =========================================================
-# 1. PAGE CONFIGURATION
+# 1. PAGE CONFIG
 # =========================================================
 st.set_page_config(
     page_title="APEX Automotive | Pakistan",
     page_icon="🏎️",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
 
 BASE_DIR = Path(__file__).parent
@@ -22,7 +22,7 @@ MODEL_PATH = BASE_DIR / "model.pkl"
 
 
 # =========================================================
-# 2. LOAD EXISTING TRAINED MODEL
+# 2. LOAD EXISTING MODEL
 # =========================================================
 @st.cache_resource
 def load_artifact():
@@ -65,29 +65,18 @@ elif page_param == "home":
     st.session_state.current_page = "home"
 
 
-def go_home():
-    st.query_params.clear()
+def open_home():
     st.session_state.current_page = "home"
-
-
-def go_predictor():
     st.query_params.clear()
+
+
+def open_predictor():
     st.session_state.current_page = "predictor"
+    st.query_params.clear()
 
 
 # =========================================================
-# 4. CAR IMAGE HELPER
-# =========================================================
-def get_car_image_url(make, car_model, year):
-    search = quote(f"{year} {make} {car_model} car exterior")
-    return (
-        "https://tse1.mm.bing.net/th"
-        f"?q={search}&w=1000&h=600&c=7&rs=1&p=0"
-    )
-
-
-# =========================================================
-# 5. GLOBAL PREMIUM DESIGN
+# 4. GLOBAL CSS
 # =========================================================
 st.markdown("""
 <style>
@@ -95,9 +84,9 @@ st.markdown("""
 
 :root {
     --red: #f12b3b;
-    --red-light: #ff5360;
+    --red-light: #ff5965;
     --black: #08090c;
-    --panel: #111218;
+    --panel: #121319;
     --muted: #a9abb6;
 }
 
@@ -110,28 +99,17 @@ st.markdown("""
 }
 
 .block-container {
-    max-width: 1220px;
-    padding-top: 1.2rem;
+    max-width: 1250px;
+    padding-top: 1rem;
     padding-bottom: 3rem;
 }
 
 h1, h2, h3 {
     font-family: 'Orbitron', sans-serif !important;
-    letter-spacing: -0.5px;
 }
 
 [data-testid="stHeader"] {
     background: transparent;
-}
-
-[data-testid="stSidebar"] {
-    background: #101116;
-}
-
-.topline {
-    border-bottom: 1px solid #292a31;
-    padding: 8px 0 15px 0;
-    margin-bottom: 25px;
 }
 
 .brand {
@@ -139,8 +117,9 @@ h1, h2, h3 {
     font-size: 21px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: white;
-    padding-top: 8px;
+    padding: 8px 0 15px;
+    border-bottom: 1px solid #292a31;
+    margin-bottom: 24px;
 }
 
 .brand span {
@@ -156,25 +135,27 @@ h1, h2, h3 {
 }
 
 .hero-banner {
-    position: relative;
+    width: 100%;
+    min-height: 620px;
     display: flex;
     align-items: center;
-    min-height: 590px;
     overflow: hidden;
     border: 1px solid #34343b;
     border-radius: 18px;
+    position: relative;
 
+    background-color: #090a0d;
     background-image:
         linear-gradient(
             90deg,
             rgba(5, 6, 9, 0.97) 0%,
-            rgba(5, 6, 9, 0.88) 34%,
-            rgba(5, 6, 9, 0.48) 66%,
-            rgba(5, 6, 9, 0.15) 100%
+            rgba(5, 6, 9, 0.88) 36%,
+            rgba(5, 6, 9, 0.46) 70%,
+            rgba(5, 6, 9, 0.12) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(5, 6, 9, 0.82) 0%,
+            rgba(5, 6, 9, 0.75),
             transparent 55%
         ),
         url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
@@ -186,16 +167,17 @@ h1, h2, h3 {
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 780px;
-    padding: 65px 52px;
+    width: 100%;
+    max-width: 790px;
+    padding: 55px 48px;
 }
 
 .hero-heading {
     font-family: 'Orbitron', sans-serif;
-    color: #fff;
-    font-size: clamp(36px, 5.4vw, 70px);
+    color: #ffffff;
+    font-size: clamp(38px, 5.3vw, 70px);
     font-weight: 800;
-    line-height: 1.09;
+    line-height: 1.12;
     letter-spacing: -2px;
     margin: 20px 0;
 }
@@ -208,25 +190,17 @@ h1, h2, h3 {
     color: #dedee5;
     font-size: 15px;
     line-height: 1.9;
-    max-width: 590px;
-    margin-bottom: 26px;
-}
-
-.hero-meta {
-    color: #d1d1d8;
-    font-size: 10px;
-    letter-spacing: 1.8px;
-    line-height: 2;
-    margin-top: 23px;
+    max-width: 570px;
+    margin-bottom: 28px;
 }
 
 .hero-cta {
     display: inline-block;
+    padding: 16px 24px;
     background: #ed2939;
-    color: white !important;
-    padding: 16px 23px;
     border: 1px solid #ed2939;
     border-radius: 7px;
+    color: #ffffff !important;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -239,27 +213,35 @@ h1, h2, h3 {
     border-color: #ff4655;
 }
 
+.hero-meta {
+    color: #d1d1d8;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    line-height: 2.2;
+    margin-top: 24px;
+}
+
 .feature-card {
-    border: 1px solid #2b2c34;
-    background: linear-gradient(145deg, #15161c, #0e0f13);
-    padding: 23px;
+    background: linear-gradient(145deg, #17181e, #0e0f13);
+    border: 1px solid #2d2e36;
     border-radius: 13px;
+    padding: 23px;
     min-height: 165px;
 }
 
 .feature-number {
-    color: var(--red);
+    color: var(--red-light);
     font-family: 'Orbitron', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .feature-title {
     color: #f6f6f8;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
-    margin: 13px 0 8px;
+    margin: 13px 0 9px;
 }
 
 .feature-copy {
@@ -281,7 +263,7 @@ h1, h2, h3 {
     border: 1px solid #8c2832;
     border-radius: 15px;
     padding: 24px;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .price {
@@ -293,9 +275,19 @@ h1, h2, h3 {
 }
 
 .small-note {
-    color: #999ba6;
+    color: #a3a5af;
     font-size: 12px;
     line-height: 1.8;
+}
+
+.footer {
+    text-align: center;
+    border-top: 1px solid #292a31;
+    padding-top: 20px;
+    margin-top: 35px;
+    color: #8e909b;
+    font-size: 11px;
+    line-height: 2;
 }
 
 div.stButton > button {
@@ -305,7 +297,6 @@ div.stButton > button {
     border-radius: 8px;
     min-height: 46px;
     font-weight: 800;
-    transition: 0.2s ease;
 }
 
 div.stButton > button:hover {
@@ -325,37 +316,22 @@ div.stButton > button:hover {
     color: #ff5360;
 }
 
-div[data-baseweb="select"] > div,
-div[data-baseweb="input"] > div {
-    background: #15161c;
-}
-
 hr {
     border-color: #30313a;
 }
 
-.footer {
-    text-align: center;
-    border-top: 1px solid #292a31;
-    padding-top: 20px;
-    margin-top: 35px;
-    color: #8e909b;
-    font-size: 11px;
-    line-height: 2;
-}
-
 @media (max-width: 700px) {
     .hero-banner {
-        min-height: 550px;
+        min-height: 570px;
         background-position: 60% center;
     }
 
     .hero-content {
-        padding: 35px 22px;
+        padding: 32px 22px;
     }
 
     .hero-heading {
-        font-size: clamp(34px, 9vw, 48px);
+        font-size: clamp(35px, 9vw, 49px);
         letter-spacing: -1px;
     }
 
@@ -373,38 +349,34 @@ hr {
 
 
 # =========================================================
-# 6. NAVIGATION HEADER
+# 5. NAVIGATION HEADER
 # =========================================================
-header_left, header_right = st.columns([2, 1])
+nav_left, nav_right = st.columns([2, 1])
 
-with header_left:
+with nav_left:
     st.markdown(
-        '<div class="topline">'
-        '<div class="brand">APEX <span>AUTOMOTIVE.</span></div>'
-        '</div>',
+        '<div class="brand">APEX <span>AUTOMOTIVE.</span></div>',
         unsafe_allow_html=True
     )
 
-with header_right:
-    st.markdown('<div class="topline">', unsafe_allow_html=True)
-
+with nav_right:
     if st.session_state.current_page == "home":
         if st.button("OPEN PREDICTOR  →", use_container_width=True):
-            go_predictor()
+            open_predictor()
             st.rerun()
     else:
         if st.button("← BACK TO HOME", use_container_width=True):
-            go_home()
+            open_home()
             st.rerun()
-
-    st.markdown("</div>", unsafe_allow_html=True)
 
 
 # =========================================================
-# 7. HOME PAGE
+# 6. HOMEPAGE
 # =========================================================
 if st.session_state.current_page == "home":
 
+    # IMPORTANT: HTML is rendered through st.markdown.
+    # Do not remove unsafe_allow_html=True.
     st.markdown("""
     <div class="hero-banner">
         <div class="hero-content">
@@ -442,9 +414,7 @@ if st.session_state.current_page == "home":
     st.write("")
 
     st.markdown("## ENGINEERED FOR SMARTER DECISIONS")
-    st.caption(
-        "Three simple steps to explore an estimated used-car value."
-    )
+    st.caption("Three simple steps to explore an estimated used-car value.")
 
     f1, f2, f3 = st.columns(3, gap="medium")
 
@@ -495,12 +465,11 @@ if st.session_state.current_page == "home":
 
     st.caption(
         "R² measures model fit on the evaluation dataset. "
-        "It does not mean every individual prediction is accurate "
-        "to that percentage."
+        "It does not guarantee the same accuracy for every vehicle."
     )
 
     if st.button("START YOUR VALUATION  →", use_container_width=True):
-        go_predictor()
+        open_predictor()
         st.rerun()
 
     st.markdown("""
@@ -512,7 +481,7 @@ if st.session_state.current_page == "home":
 
 
 # =========================================================
-# 8. PREDICTOR PAGE
+# 7. PREDICTOR PAGE
 # =========================================================
 else:
 
@@ -520,11 +489,8 @@ else:
         '<div class="eyebrow">APEX AUTOMOTIVE / PRICE LAB</div>',
         unsafe_allow_html=True
     )
-
     st.markdown("## Configure your vehicle")
-    st.caption(
-        "Enter your vehicle details to estimate its value in PKR."
-    )
+    st.caption("Enter your vehicle details to estimate its value in PKR.")
 
     col1, col2 = st.columns(2, gap="large")
 
@@ -556,10 +522,7 @@ else:
             step=1
         )
 
-        assembly = st.selectbox(
-            "Assembly",
-            ["Local", "Imported"]
-        )
+        assembly = st.selectbox("Assembly", ["Local", "Imported"])
 
     with col2:
         cc = st.number_input(
@@ -574,34 +537,23 @@ else:
             "Mileage (km)",
             min_value=0,
             max_value=max(1000000, int(mileage_max)),
-            value=min(50000, max(1000000, int(mileage_max))),
+            value=50000,
             step=1000
         )
 
-        cities = sorted([
-            "Islamabad",
-            "Rawalpindi",
-            "Lahore",
-            "Karachi",
-            "Peshawar",
-            "Faisalabad",
-            "Multan",
-            "Other"
-        ])
-
+        cities = [
+            "Islamabad", "Rawalpindi", "Lahore", "Karachi",
+            "Peshawar", "Faisalabad", "Multan", "Other"
+        ]
         city = st.selectbox("Registered city", cities)
 
         transmission = st.selectbox(
-            "Transmission",
-            ["Automatic", "Manual"]
+            "Transmission", ["Automatic", "Manual"]
         )
 
     st.markdown("---")
 
-    if st.button(
-        "⚡ PREDICT ESTIMATED PRICE",
-        use_container_width=True
-    ):
+    if st.button("⚡ PREDICT ESTIMATED PRICE", use_container_width=True):
 
         row = {
             "Make": make,
@@ -621,19 +573,13 @@ else:
 
             st.markdown("## Your estimated valuation")
 
-            result_col, detail_col = st.columns(
-                [1.15, 1],
-                gap="large"
-            )
+            result_col, detail_col = st.columns([1.15, 1], gap="large")
 
             with result_col:
-                image_url = get_car_image_url(
-                    make, car_model, int(year)
-                )
-
+                # A representative image, not a verified photo of the exact car.
                 st.image(
-                    image_url,
-                    caption=f"{year} {make} {car_model} — reference image",
+                    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
+                    caption="Representative vehicle image",
                     use_container_width=True
                 )
 
@@ -655,7 +601,6 @@ else:
                     '<div class="section-card">',
                     unsafe_allow_html=True
                 )
-
                 st.markdown("### Vehicle summary")
                 st.write(f"**Manufacturer:** {make}")
                 st.write(f"**Model:** {car_model}")
@@ -666,7 +611,6 @@ else:
                 st.write(f"**Assembly:** {assembly}")
                 st.write(f"**Transmission:** {transmission}")
                 st.write(f"**City:** {city}")
-
                 st.markdown("</div>", unsafe_allow_html=True)
 
             st.info(
